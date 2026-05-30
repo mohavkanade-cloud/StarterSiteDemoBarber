@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>The Sharp Cut — Premium Barbershop | Boston, MA</title>
+  <meta name="description" content="The Sharp Cut is a premium barbershop in Boston offering classic cuts, hot towel shaves, beard trims, and grooming services for the modern gentleman." />
+  <meta name="keywords" content="barbershop Boston, haircut, beard trim, hot towel shave, mens grooming, The Sharp Cut" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="The Sharp Cut — Premium Barbershop" />
+  <meta property="og:description" content="Classic cuts, hot towel shaves & beard trims for the modern gentleman in Boston." />
+  <meta property="og:type" content="website" />
+
+  <!-- Schema -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"HairSalon","name":"The Sharp Cut","description":"Premium barbershop in Boston offering classic cuts, hot towel shaves and beard trims.","address":{"@type":"PostalAddress","streetAddress":"88 Charles Street","addressLocality":"Boston","addressRegion":"MA","postalCode":"02114"},"openingHours":["Mo-Fr 09:00-19:00","Sa 08:00-18:00","Su 10:00-16:00"],"telephone":"+16175550288","priceRange":"$$"}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0d0d0d;
+      --charcoal:#1a1a1a;
+      --dark:    #242424;
+      --cream:   #f2ead8;
+      --offwhite:#e8e0cc;
+      --red:     #c0392b;
+      --gold:    #d4a843;
+      --gray:    #888;
+      --display: 'Bebas Neue', Impact, sans-serif;
+      --body:    'Barlow', sans-serif;
+      --ease:    cubic-bezier(0.16,1,0.3,1);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--cream); font-family: var(--body); overflow-x: hidden; line-height: 1.7; }
+
+    /* Noise overlay */
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 999; opacity: .025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 5%;
+      transition: background .4s, padding .4s;
+    }
+    nav.scrolled { background: rgba(13,13,13,.96); backdrop-filter: blur(12px); padding: 1rem 5%; border-bottom: 1px solid rgba(212,168,67,.15); }
+    .nav-logo { font-family: var(--display); font-size: 1.6rem; letter-spacing: .08em; color: var(--cream); text-decoration: none; line-height: 1; }
+    .nav-logo span { color: var(--red); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: .8rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgba(242,234,216,.6); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-book { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; background: var(--red); color: #fff; padding: .65rem 1.5rem; text-decoration: none; transition: background .2s; }
+    .nav-book:hover { background: #a93226; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--cream); border-radius: 2px; transition: .3s; }
+    .mobile-menu { display: none; position: fixed; inset: 0; background: var(--black); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; border-top: 3px solid var(--red); }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: var(--display); font-size: 3rem; letter-spacing: .1em; color: var(--cream); text-decoration: none; transition: color .2s; }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; position: relative; overflow: hidden;
+      display: flex; align-items: flex-end;
+      background: var(--black);
+    }
+    .hero-stripes {
+      position: absolute; inset: 0; z-index: 0;
+      background: repeating-linear-gradient(
+        -55deg,
+        transparent, transparent 60px,
+        rgba(212,168,67,.025) 60px, rgba(212,168,67,.025) 61px
+      );
+    }
+    .hero-accent {
+      position: absolute; top: 0; right: 0; width: 45%; height: 100%;
+      background: linear-gradient(160deg, var(--red) 0%, #7b1f16 60%, transparent 100%);
+      opacity: .12; z-index: 0;
+    }
+    .hero-num {
+      position: absolute; top: 50%; left: 5%; transform: translateY(-50%);
+      font-family: var(--display); font-size: clamp(14rem, 28vw, 26rem);
+      color: rgba(242,234,216,.025); line-height: 1; letter-spacing: -.02em;
+      z-index: 0; user-select: none;
+    }
+    .hero-content {
+      position: relative; z-index: 2; padding: 9rem 5% 6rem; max-width: 820px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .6rem;
+      border: 1px solid rgba(212,168,67,.35); color: var(--gold);
+      font-size: .7rem; font-weight: 600; letter-spacing: .25em; text-transform: uppercase;
+      padding: .4rem 1rem; margin-bottom: 2rem;
+      opacity: 0; animation: fadeUp .8s .2s var(--ease) forwards;
+    }
+    .hero-badge-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: blink 1.5s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .hero-title {
+      font-family: var(--display); font-size: clamp(4rem, 10vw, 9rem);
+      line-height: .95; letter-spacing: .02em; color: var(--cream);
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 1s .4s var(--ease) forwards;
+    }
+    .hero-title .red { color: var(--red); display: block; }
+    .hero-title .outline { -webkit-text-stroke: 1px rgba(242,234,216,.3); color: transparent; display: block; }
+    .hero-sub {
+      font-size: 1rem; color: rgba(242,234,216,.55); max-width: 420px;
+      font-weight: 300; margin-bottom: 2.5rem; line-height: 1.8;
+      opacity: 0; animation: fadeUp .9s .6s var(--ease) forwards;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp .9s .8s var(--ease) forwards;
+    }
+    .btn { display: inline-block; padding: .9rem 2.2rem; font-family: var(--body); font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; transition: all .25s; border: none; cursor: pointer; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: #a93226; transform: translateY(-2px); }
+    .btn-ghost { border: 1px solid rgba(242,234,216,.25); color: var(--cream); background: transparent; }
+    .btn-ghost:hover { border-color: var(--cream); background: rgba(255,255,255,.04); }
+    .hero-strip {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+      background: var(--red); padding: .8rem 0; overflow: hidden; white-space: nowrap;
+    }
+    .hero-strip-inner { display: inline-block; animation: marquee 18s linear infinite; }
+    .hero-strip-inner span { font-family: var(--display); font-size: 1.1rem; letter-spacing: .2em; color: rgba(255,255,255,.8); padding: 0 2.5rem; }
+    .hero-strip-inner .dot { color: rgba(255,255,255,.4); }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ── SECTION ── */
+    .section-pad { padding: 6rem 0; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 5%; }
+    .eyebrow { font-size: .68rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: .8rem; }
+    .section-title { font-family: var(--display); font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; letter-spacing: .04em; margin-bottom: 1rem; }
+    .rule { width: 48px; height: 3px; background: var(--red); margin: 1.2rem 0 2rem; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--charcoal); }
+    .services-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; margin-bottom: 4rem; }
+    .services-sub { font-size: .95rem; color: var(--gray); font-weight: 300; }
+    .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.06); }
+    .service-card { background: var(--charcoal); padding: 2.2rem; position: relative; overflow: hidden; transition: background .3s; }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+    .service-card:hover { background: var(--dark); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+    .service-name { font-family: var(--display); font-size: 1.5rem; letter-spacing: .06em; margin-bottom: .5rem; }
+    .service-desc { font-size: .85rem; color: var(--gray); font-weight: 300; line-height: 1.6; margin-bottom: 1.2rem; }
+    .service-price { font-family: var(--display); font-size: 1.8rem; letter-spacing: .04em; color: var(--gold); }
+    .service-price-from { font-family: var(--body); font-size: .65rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; color: rgba(212,168,67,.5); margin-right: .3rem; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--black); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .about-visual { position: relative; }
+    .about-img {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #1a1a1a 0%, #2a1a0a 50%, #0d0d0d 100%);
+      position: relative; overflow: hidden;
+    }
+    .about-img-inner {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-family: var(--display); font-size: 8rem; color: rgba(212,168,67,.06); letter-spacing: .1em;
+    }
+    /* Barber pole decoration */
+    .about-img::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent, transparent 30px,
+        rgba(192,57,43,.04) 30px, rgba(192,57,43,.04) 60px,
+        transparent 60px, transparent 90px,
+        rgba(242,234,216,.03) 90px, rgba(242,234,216,.03) 120px
+      );
+    }
+    .about-tag {
+      position: absolute; bottom: -1rem; right: -1rem;
+      background: var(--red); padding: 1.5rem; text-align: center;
+    }
+    .about-tag-num { font-family: var(--display); font-size: 2.8rem; color: #fff; line-height: 1; }
+    .about-tag-txt { font-size: .65rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.7); margin-top: .3rem; }
+    .about-text p { font-size: .95rem; color: var(--gray); font-weight: 300; margin-bottom: 1.2rem; line-height: 1.8; }
+    .barbers { margin-top: 2rem; }
+    .barber { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .barber:last-child { border: none; }
+    .barber-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--dark); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 1.2rem; color: var(--gold); flex-shrink: 0; border: 1px solid rgba(212,168,67,.2); }
+    .barber-name { font-weight: 600; font-size: .95rem; }
+    .barber-role { font-size: .75rem; color: var(--gray); }
+    .barber-spec { font-size: .72rem; color: var(--gold); font-weight: 500; letter-spacing: .08em; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--charcoal); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .contact-detail { display: flex; gap: 1rem; margin-bottom: 1.8rem; align-items: flex-start; }
+    .contact-icon { font-size: 1.1rem; margin-top: .1rem; flex-shrink: 0; }
+    .contact-label { font-size: .65rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: .25rem; }
+    .contact-val { font-size: .92rem; color: rgba(242,234,216,.7); }
+    .contact-val a { color: inherit; text-decoration: none; transition: color .2s; }
+    .contact-val a:hover { color: var(--gold); }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem .5rem; margin-top: .5rem; }
+    .hours-row { display: flex; justify-content: space-between; font-size: .82rem; padding: .3rem 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+    .hours-day { color: var(--gray); }
+    .hours-time { color: rgba(242,234,216,.7); }
+    .hours-row.today .hours-day, .hours-row.today .hours-time { color: var(--gold); font-weight: 600; }
+    .social-links { display: flex; gap: .8rem; margin-top: 2rem; flex-wrap: wrap; }
+    .social-link { font-size: .68rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: rgba(242,234,216,.45); border: 1px solid rgba(242,234,216,.1); padding: .5rem 1rem; text-decoration: none; transition: all .2s; }
+    .social-link:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* Form */
+    .booking-form { }
+    .booking-form h3 { font-family: var(--display); font-size: 2.2rem; letter-spacing: .06em; margin-bottom: .4rem; }
+    .booking-form > p { font-size: .85rem; color: var(--gray); margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: .65rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgba(242,234,216,.35); margin-bottom: .5rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      padding: .8rem 1rem; font-family: var(--body); font-size: .92rem;
+      color: var(--cream); outline: none; transition: border-color .2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+    .form-group select { appearance: none; cursor: pointer; }
+    .form-group select option { background: var(--charcoal); }
+    .form-group textarea { resize: none; min-height: 90px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit { width: 100%; padding: 1rem; background: var(--red); color: #fff; border: none; font-family: var(--body); font-size: .78rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; margin-top: .5rem; transition: background .2s; }
+    .btn-submit:hover { background: #a93226; }
+    #form-msg { margin-top: 1rem; font-size: .82rem; color: var(--gold); opacity: 0; transition: opacity .4s; }
+
+    /* ── LOCATION ── */
+    #location { background: var(--black); }
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .location-map {
+      height: 360px; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .location-map-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(212,168,67,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(212,168,67,.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .location-pin { position: relative; z-index: 2; text-align: center; }
+    .location-pin-icon { font-size: 2.5rem; filter: drop-shadow(0 4px 12px rgba(192,57,43,.5)); margin-bottom: 1rem; }
+    .location-card { background: rgba(26,26,26,.92); border: 1px solid rgba(212,168,67,.2); padding: 1.4rem 2rem; backdrop-filter: blur(8px); }
+    .location-card-name { font-family: var(--display); font-size: 1.3rem; letter-spacing: .08em; margin-bottom: .3rem; }
+    .location-card-addr { font-size: .82rem; color: var(--gray); margin-bottom: 1rem; }
+    .location-card-link { display: inline-block; background: var(--red); color: #fff; font-size: .68rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; padding: .55rem 1.2rem; text-decoration: none; transition: background .2s; }
+    .location-card-link:hover { background: #a93226; }
+    .location-info .section-title { color: var(--cream); }
+
+    /* ── FOOTER ── */
+    footer { background: #080808; padding: 2.5rem 5%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid rgba(212,168,67,.1); }
+    .footer-logo { font-family: var(--display); font-size: 1.3rem; letter-spacing: .1em; color: var(--cream); }
+    .footer-logo span { color: var(--red); }
+    .footer-copy { font-size: .75rem; color: rgba(242,234,216,.25); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: .72rem; color: rgba(242,234,216,.25); text-decoration: none; letter-spacing: .1em; transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .85s var(--ease), transform .85s var(--ease); }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:none} }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px) {
+      .nav-links, .nav-book { display: none; }
+      .hamburger { display: flex; }
+      .services-intro, .about-grid, .contact-grid, .location-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-tag { right: 0; }
+      footer { flex-direction: column; text-align: center; }
+      .hours-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#contact" onclick="closeMobile()">Book</a>
+    <a href="#location" onclick="closeMobile()">Find Us</a>
+  </div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">THE SHARP<span>.</span>CUT</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#location">Find Us</a></li>
+    </ul>
+    <a href="#contact" class="nav-book">Book Now</a>
+    <div class="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-stripes"></div>
+    <div class="hero-accent"></div>
+    <div class="hero-num">88</div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        Now accepting walk-ins &mdash; Charles Street, Boston
+      </div>
+      <h1 class="hero-title">
+        <span class="outline">Look</span>
+        <span class="red">Sharp.</span>
+        Feel Sharp.
+      </h1>
+      <p class="hero-sub">Premium cuts, classic hot towel shaves, and expert beard work &mdash; for the man who doesn't compromise on how he looks.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-red">Book an Appointment</a>
+        <a href="#services" class="btn btn-ghost">See Services</a>
+      </div>
+    </div>
+    <div class="hero-strip">
+      <div class="hero-strip-inner">
+        <span>Classic Cuts</span><span class="dot">&#9642;</span>
+        <span>Hot Towel Shaves</span><span class="dot">&#9642;</span>
+        <span>Beard Trims</span><span class="dot">&#9642;</span>
+        <span>Fades &amp; Tapers</span><span class="dot">&#9642;</span>
+        <span>Hair Treatments</span><span class="dot">&#9642;</span>
+        <span>Walk-Ins Welcome</span><span class="dot">&#9642;</span>
+        <span>Classic Cuts</span><span class="dot">&#9642;</span>
+        <span>Hot Towel Shaves</span><span class="dot">&#9642;</span>
+        <span>Beard Trims</span><span class="dot">&#9642;</span>
+        <span>Fades &amp; Tapers</span><span class="dot">&#9642;</span>
+        <span>Hair Treatments</span><span class="dot">&#9642;</span>
+        <span>Walk-Ins Welcome</span><span class="dot">&#9642;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section-pad">
+    <div class="container">
+      <div class="services-intro">
+        <div>
+          <p class="eyebrow reveal">What We Offer</p>
+          <h2 class="section-title reveal">Our <br/>Services</h2>
+          <div class="rule reveal"></div>
+        </div>
+        <p class="services-sub reveal">Every service is performed by experienced barbers using premium products. No rush, no shortcuts &mdash; just great work.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <span class="service-icon">&#9986;</span>
+          <div class="service-name">Classic Cut</div>
+          <p class="service-desc">Precision scissor or clipper cut tailored to your face shape, hair type, and style. Includes wash &amp; style.</p>
+          <div class="service-price"><span class="service-price-from">From</span>$35</div>
+        </div>
+        <div class="service-card reveal" style="transition-delay:.1s">
+          <span class="service-icon">🪒</span>
+          <div class="service-name">Hot Towel Shave</div>
+          <p class="service-desc">The full ritual &mdash; hot towel prep, premium shave cream, straight razor finish, and a cooling balm close.</p>
+          <div class="service-price"><span class="service-price-from">From</span>$45</div>
+        </div>
+        <div class="service-card reveal" style="transition-delay:.2s">
+          <span class="service-icon">🧔</span>
+          <div class="service-name">Beard Trim</div>
+          <p class="service-desc">Shape, line, and sculpt your beard to perfection. Includes hot towel and conditioning oil treatment.</p>
+          <div class="service-price"><span class="service-price-from">From</span>$25</div>
+        </div>
+        <div class="service-card reveal" style="transition-delay:.3s">
+          <span class="service-icon">&#128466;</span>
+          <div class="service-name">Cut &amp; Shave Combo</div>
+          <p class="service-desc">The full experience. Classic cut followed by a hot towel straight razor shave. Our most popular service.</p>
+          <div class="service-price"><span class="service-price-from">From</span>$70</div>
+        </div>
+        <div class="service-card reveal" style="transition-delay:.4s">
+          <span class="service-icon">&#10024;</span>
+          <div class="service-name">Fade &amp; Taper</div>
+          <p class="service-desc">Skin, low, mid, or high fade &mdash; executed clean and sharp with razor-crisp edges and clean lines.</p>
+          <div class="service-price"><span class="service-price-from">From</span>$40</div>
+        </div>
+        <div class="service-card reveal" style="transition-delay:.5s">
+          <span class="service-icon">&#128138;</span>
+          <div class="service-name">Hair Treatment</div>
+          <p class="service-desc">Deep conditioning treatment to restore moisture, reduce breakage, and keep your hair healthy &amp; strong.</p>
+          <div class="service-price"><span class="service-price-from">From</span>$30</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section-pad">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-img">
+            <div class="about-img-inner">TSC</div>
+          </div>
+          <div class="about-tag">
+            <div class="about-tag-num">12+</div>
+            <div class="about-tag-txt">Years<br/>in Business</div>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow reveal">Our Story</p>
+          <h2 class="section-title reveal">Built on<br/>Craft &amp; <span style="color:var(--red)">Respect</span></h2>
+          <div class="rule reveal"></div>
+          <div class="reveal">
+            <p>The Sharp Cut opened its doors on Charles Street in 2012 with one simple mission: give every man who sits in the chair the best cut of his life. No gimmicks, no trendy nonsense &mdash; just skilled hands, quality tools, and real conversation.</p>
+            <p>Our team of licensed barbers brings decades of combined experience across classic barbering, modern fades, straight razor work, and beard sculpting. We take pride in every detail.</p>
+          </div>
+          <div class="barbers reveal" style="transition-delay:.15s">
+            <div class="barber">
+              <div class="barber-avatar">JM</div>
+              <div>
+                <div class="barber-name">James "Jimmy" Monroe</div>
+                <div class="barber-role">Master Barber &amp; Owner</div>
+                <div class="barber-spec">Classic cuts &bull; Straight razor &bull; 20 yrs experience</div>
+              </div>
+            </div>
+            <div class="barber">
+              <div class="barber-avatar">DS</div>
+              <div>
+                <div class="barber-name">David Sousa</div>
+                <div class="barber-role">Senior Barber</div>
+                <div class="barber-spec">Fades &bull; Tapers &bull; Beard sculpting</div>
+              </div>
+            </div>
+            <div class="barber">
+              <div class="barber-avatar">MR</div>
+              <div>
+                <div class="barber-name">Marcus Reid</div>
+                <div class="barber-role">Barber</div>
+                <div class="barber-spec">Modern styles &bull; Hair treatments &bull; Textured hair</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / BOOKING -->
+  <section id="contact" class="section-pad">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <p class="eyebrow reveal">Hours &amp; Info</p>
+          <h2 class="section-title reveal">Come<br/>In.</h2>
+          <div class="rule reveal"></div>
+          <div class="reveal">
+            <div class="contact-detail">
+              <div class="contact-icon">&#128205;</div>
+              <div><div class="contact-label">Address</div><div class="contact-val">88 Charles Street, Beacon Hill<br/>Boston, MA 02114</div></div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-icon">&#128222;</div>
+              <div><div class="contact-label">Phone</div><div class="contact-val"><a href="tel:+16175550288">(617) 555-0288</a></div></div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-icon">&#9993;</div>
+              <div><div class="contact-label">Email</div><div class="contact-val"><a href="mailto:book@sharpcut.com">book@sharpcut.com</a></div></div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-icon">&#128336;</div>
+              <div>
+                <div class="contact-label">Hours</div>
+                <div class="hours-grid">
+                  <div class="hours-row"><span class="hours-day">Mon &ndash; Fri</span><span class="hours-time">9AM &ndash; 7PM</span></div>
+                  <div class="hours-row today"><span class="hours-day">Saturday</span><span class="hours-time">8AM &ndash; 6PM</span></div>
+                  <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">10AM &ndash; 4PM</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="social-links reveal" style="transition-delay:.15s">
+            <a href="#" class="social-link">Instagram</a>
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">Yelp</a>
+            <a href="#" class="social-link">Google</a>
+          </div>
+        </div>
+
+        <div class="booking-form reveal" style="transition-delay:.2s">
+          <h3>Book a Chair</h3>
+          <p>Request your appointment below and we'll confirm within a few hours. Walk-ins always welcome.</p>
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="James" id="b-name" /></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Monroe" /></div>
+          </div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+1 (617) 000-0000" /></div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="james@email.com" id="b-email" /></div>
+          <div class="form-group">
+            <label>Service</label>
+            <select>
+              <option value="">Choose a service…</option>
+              <option>Classic Cut — from $35</option>
+              <option>Hot Towel Shave — from $45</option>
+              <option>Beard Trim — from $25</option>
+              <option>Cut &amp; Shave Combo — from $70</option>
+              <option>Fade &amp; Taper — from $40</option>
+              <option>Hair Treatment — from $30</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Barber</label>
+            <select>
+              <option>No preference</option>
+              <option>James Monroe</option>
+              <option>David Sousa</option>
+              <option>Marcus Reid</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Preferred Date</label><input type="date" id="b-date" /></div>
+            <div class="form-group">
+              <label>Preferred Time</label>
+              <select>
+                <option value="">Select time…</option>
+                <option>9:00 AM</option>
+                <option>9:30 AM</option>
+                <option>10:00 AM</option>
+                <option>10:30 AM</option>
+                <option>11:00 AM</option>
+                <option>11:30 AM</option>
+                <option>12:00 PM</option>
+                <option>1:00 PM</option>
+                <option>2:00 PM</option>
+                <option>3:00 PM</option>
+                <option>4:00 PM</option>
+                <option>5:00 PM</option>
+                <option>6:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label>Notes (optional)</label><textarea placeholder="Anything we should know? Hair type, style reference, allergies…"></textarea></div>
+          <button class="btn-submit" onclick="handleBooking(this)">Request Appointment</button>
+          <p id="form-msg"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location" class="section-pad">
+    <div class="container">
+      <div class="location-grid">
+        <div class="location-map reveal">
+          <div class="location-map-grid"></div>
+          <div class="location-pin">
+            <div class="location-pin-icon">📍</div>
+            <div class="location-card">
+              <div class="location-card-name">THE SHARP CUT</div>
+              <div class="location-card-addr">88 Charles Street, Beacon Hill<br/>Boston, MA 02114</div>
+              <a href="https://maps.google.com/?q=Charles+Street+Boston+MA+02114" target="_blank" rel="noopener" class="location-card-link">Open in Google Maps ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="location-info">
+          <p class="eyebrow reveal">Find Us</p>
+          <h2 class="section-title reveal">Right in the<br/>Heart of <span style="color:var(--red)">Beacon Hill</span></h2>
+          <div class="rule reveal"></div>
+          <div class="reveal">
+            <p style="color:var(--gray);font-size:.95rem;font-weight:300;line-height:1.8;margin-bottom:1.5rem;">We're on Charles Street, one of Boston's most charming and walkable neighbourhoods. Street parking available on Charles and adjacent streets. 5 minute walk from Charles/MGH T Station on the Red Line.</p>
+            <div class="contact-detail">
+              <div class="contact-icon">&#128647;</div>
+              <div><div class="contact-label">Nearest T Stop</div><div class="contact-val" style="color:rgba(242,234,216,.7)">Charles/MGH — Red Line, 5 min walk</div></div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-icon">&#128664;</div>
+              <div><div class="contact-label">Parking</div><div class="contact-val" style="color:rgba(242,234,216,.7)">Street parking on Charles St &amp; Revere St</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">THE SHARP<span>.</span>CUT</div>
+    <div class="footer-copy">&copy; 2025 The Sharp Cut Barbershop. 88 Charles St, Boston, MA.</div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Book</a>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+
+    // Reveal
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+
+    // Mobile menu
+    function toggleMobile() { document.getElementById('mobileMenu').classList.toggle('open'); }
+    function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+    // Set min date
+    const d = document.getElementById('b-date');
+    if (d) d.min = new Date().toISOString().split('T')[0];
+
+    // Highlight today's hours
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const today = days[new Date().getDay()];
+    document.querySelectorAll('.hours-row').forEach(row => {
+      const day = row.querySelector('.hours-day').textContent;
+      if (day.includes('Mon') && ['Monday','Tuesday','Wednesday','Thursday','Friday'].includes(today)) row.classList.add('today');
+      if (day.includes('Sat') && today === 'Saturday') row.classList.add('today');
+      if (day.includes('Sun') && today === 'Sunday') row.classList.add('today');
+    });
+
+    // Booking form
+    function handleBooking(btn) {
+      const name = document.getElementById('b-name').value.trim();
+      const email = document.getElementById('b-email').value.trim();
+      const msg = document.getElementById('form-msg');
+      if (!name || !email) { msg.style.opacity=1; msg.style.color='#e06060'; msg.textContent='Please enter your name and email.'; return; }
+      btn.textContent = 'Sending…'; btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Appointment Requested ✓';
+        btn.style.background = '#2c6e49';
+        msg.style.opacity = 1;
+        msg.textContent = 'Thanks ' + name + '! We\'ll confirm your appointment by phone or email shortly.';
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
